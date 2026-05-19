@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Pensamiento Creativo en Medios Gráficos - SENA</title>
+    <!-- Tailwind CSS CDN para estilos rápidos, modernos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para íconos visuales de apoyo a la accesibilidad -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sena: {
+                            50: '#f0fbf2',
+                            100: '#dbf5df',
+                            500: '#39a900', // Verde institucional SENA
+                            600: '#2e8800',
+                            700: '#236600',
+                            900: '#0f3000',
+                        },
+                        navy: {
+                            800: '#0a192f',
+                            900: '#020c1b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Transiciones fluidas para el cambio de secciones de la Single Page App */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col font-sans text-slate-800 antialiased">
+
+    <!-- HEADER / BARRA DE NAVEGACIÓN INSTITUCIONAL -->
+    <header class="bg-navy-900 text-white shadow-md border-b-4 border-sena-500 shrink-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- Logotipo Esquemático del SENA en SVG para evitar dependencias externas rotas -->
+                <svg class="h-10 w-10 fill-current text-sena-500" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#39a900" stroke-width="8"/>
+                    <path d="M50 15 L50 85 M15 50 L85 50" stroke="#39a900" stroke-width="8"/>
+                    <circle cx="50" cy="50" r="15" fill="#39a900"/>
+                </svg>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">Desarrollo de Medios Gráficos Visuales</h1>
+                    <p class="text-xs text-slate-400">Servicio Nacional de Aprendizaje - SENA</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="hidden md:inline-block text-xs bg-navy-800 text-sena-100 px-3 py-1.5 rounded-full border border-sena-500/30">
+                    <i class="fa-solid fa-graduation-cap text-sena-500 mr-1"></i> GA1-291301077-AA2-EV01
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ÁREA DE PROGRESO GLOBAL DE LA SESIÓN (30 Minutos) -->
+    <div class="bg-slate-100 border-b border-slate-200 py-2.5 px-4" aria-label="Progreso de la sesión">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center space-x-2">
+                <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Tu Progreso:</span>
+                <span id="progress-text" class="text-xs font-bold text-sena-700">0% Completado</span>
+            </div>
+            <!-- Barra de Progreso Accesible -->
+            <div class="w-full sm:w-72 bg-slate-200 rounded-full h-3 overflow-hidden shadow-inner">
+                <div id="progress-bar" class="bg-sena-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center space-x-2 text-xs text-slate-600">
+                <i class="fa-solid fa-star text-amber-500"></i>
+                <span>Puntos: <strong id="score-counter" class="text-slate-900 font-extrabold">0</strong> / 100</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL FLEXIBLE -->
+    <main class="flex-1 overflow-y-auto">
+        <div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+
+            <!-- ========================================== -->
+            <!-- SECCIÓN 1: BIENVENIDA / INDEX -->
+            <!-- ========================================== -->
+            <section id="sec-welcome" class="fade-in space-y-6">
+                <div class="bg-gradient-to-br from-navy-800 to-navy-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div class="relative z-10 space-y-4">
+                        <span class="inline-block bg-sena-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                            Guía Interactiva de Aprendizaje
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                            Despertando la Idea Rectora: Pensamiento Creativo Aplicado
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+                            Bienvenido, Tecnólogo en Desarrollo de Medios Gráficos Visuales. En esta sesión interactiva de <strong>30 minutos</strong>, aprenderás a transformar un brief de cliente real en una propuesta visual coherente y estratégica mediante la aplicación de técnicas científicas de pensamiento lateral.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-4 items-center">
+                            <span class="text-xs text-slate-400">
+                                <i class="fa-regular fa-clock mr-1 text-sena-500"></i> Duración: 30 minutos
+                            </span>
+                            <span class="text-xs text-slate-400">
+                                <i class="fa-solid fa-gamepad mr-1 text-sena-500"></i> Gamificación Activa
+                            </span>
+                            <span class="text-xs text-slate-400">
+                                <i class="fa-solid fa-universal-access mr-1 text-sena-500"></i> Accesible (DUA)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Competencia y Logros -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold text-navy-800 mb-3 flex items-center">
+                        <i class="fa-solid fa-bullseye text-sena-500 mr-2" aria-hidden="true"></i>Competencia a Desarrollar
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        <strong>Estructurar la planeación del proyecto de comunicación gráfica</strong> basándose en el análisis crítico del brief del cliente y utilizando metodologías estructuradas de pensamiento creativo para definir conceptos visuales de alto valor comercial.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-start space-x-2">
+                            <i class="fa-solid fa-magnifying-glass text-sena-500 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-navy-800 mb-0.5">1. Analizar</strong>
+                                <span class="text-slate-500">Identificar problemas reales de comunicación visual.</span>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-start space-x-2">
+                            <i class="fa-solid fa-shuffle text-sena-500 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-navy-800 mb-0.5">2. Divergir</strong>
+                                <span class="text-slate-500">Generar múltiples alternativas mediante pensamiento lateral.</span>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-start space-x-2">
+                            <i class="fa-solid fa-check text-sena-500 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-navy-800 mb-0.5">3. Consolidar</strong>
+                                <span class="text-slate-500">Evaluar la viabilidad comercial y defender ideas.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón de Inicio con Enfoque de Accesibilidad -->
+                <div class="text-center">
+                    <button onclick="navigateTo('sec-micro1')" class="inline-flex items-center justify-center bg-sena-500 hover:bg-sena-600 text-white font-bold text-lg px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-sena-500/50" aria-label="Iniciar la guía interactiva de aprendizaje">
+                        ¡Iniciar Reto de Aprendizaje!
+                        <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- MICRO 1: EL RETO (Duración: 5 Min) -->
+            <!-- ========================================== -->
+            <section id="sec-micro1" class="hidden fade-in space-y-6">
+                <!-- Encabezado de la Sección -->
+                <div class="flex items-center space-x-2 mb-2">
+                    <span class="bg-sena-100 text-sena-700 text-xs font-extrabold px-3 py-1 rounded-md">MICRO 1</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-800">El Reto del Cliente Real</h2>
+                </div>
+
+                <!-- TEXTO INTRODUCTORIO: Estimular el recuerdo de conocimientos previos -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-3">
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        En tu fase de <strong>Análisis del Proyecto (GA1-AA2)</strong>, construiste un <strong>Brief de Cliente</strong>. Recuerda que no estamos haciendo ejercicios hipotéticos de tablero; estás trabajando con marcas, presupuestos y audiencias que existen y necesitan soluciones de diseño con propósito. 
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        El error más común de un diseñador gráfico junior es empezar a dibujar sin tener clara la <strong class="text-navy-800">idea rectora o concepto visual</strong>, o definir objetivos inviables para el tiempo y recursos del proyecto.
+                    </p>
+                </div>
+
+                <!-- DESAFÍO DEL DÍA (COMPONENTE VISUAL HIGHLIGHTED CARD) -->
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 shadow-md relative overflow-hidden" role="alert" aria-labelledby="desafio-titulo">
+                    <div class="absolute right-4 top-4 text-amber-200 text-6xl hidden sm:block">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="relative z-10 flex items-start space-x-4">
+                        <div class="bg-amber-500 text-white p-3 rounded-xl shrink-0 shadow-sm">
+                            <i class="fa-solid fa-circle-exclamation text-2xl" aria-hidden="true"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 id="desafio-titulo" class="text-lg font-bold text-amber-900">EL DESAFÍO DEL DÍA: La Crisis del Café "Naturaleza Urbana"</h3>
+                            <p class="text-sm text-amber-800 leading-relaxed">
+                                Tienes como cliente a un emprendimiento de <strong>café artesanal y orgánico</strong>. El brief dice que necesitan atraer a un público <strong>joven urbano (20 a 30 años)</strong>. Sin embargo, no tienen presupuesto para pauta masiva y el empaque actual es un frasco genérico de vidrio sin identidad. 
+                            </p>
+                            <p class="text-sm text-amber-900 font-bold">
+                                ¿Cuál es el problema real que debes resolver a través del diseño gráfico y cómo usarás el pensamiento lateral para crear un concepto rompedor sin gastar millones?
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACTIVIDAD DE RECONOCIMIENTO PREVIO -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
+                    <h4 class="text-sm font-bold text-navy-800 uppercase tracking-wider">Pregunta de Activación de Saberes</h4>
+                    <p class="text-sm text-slate-600">Para avanzar, analicemos el error más dañino en la planificación de proyectos gráficos visuales. Según la guía de planeación del SENA, si defines la audiencia del café artesanal simplemente como <strong>"todo tipo de público de todas las edades"</strong>, ¿qué impacto tiene en el proyecto?</p>
+                    
+                    <div class="space-y-3">
+                        <button onclick="checkMicro1Answer(this, false)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors duration-150 flex items-center justify-between text-sm">
+                            <span>A) Hace que el proyecto sea más rentable porque le podemos vender a más personas.</span>
+                            <i class="fa-solid fa-circle-notch text-slate-300"></i>
+                        </button>
+                        <button onclick="checkMicro1Answer(this, true)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors duration-150 flex items-center justify-between text-sm">
+                            <span>B) Impide crear mensajes específicos, diluye el impacto visual y desperdicia recursos en canales inadecuados.</span>
+                            <i class="fa-solid fa-circle-notch text-slate-300"></i>
+                        </button>
+                        <button onclick="checkMicro1Answer(this, false)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors duration-150 flex items-center justify-between text-sm">
+                            <span>C) No tiene ningún impacto porque el diseño es puramente estético y el público lo decide el vendedor.</span>
+                            <i class="fa-solid fa-circle-notch text-slate-300"></i>
+                        </button>
+                    </div>
+                    <div id="micro1-feedback" class="hidden p-4 rounded-xl text-sm font-semibold"></div>
+                </div>
+
+                <!-- Navegación -->
+                <div class="flex justify-between items-center pt-4">
+                    <button onclick="navigateTo('sec-welcome')" class="text-sm font-semibold text-navy-800 hover:text-navy-900 flex items-center px-4 py-2">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Anterior
+                    </button>
+                    <button id="btn-to-micro2" disabled onclick="navigateTo('sec-micro2')" class="inline-flex items-center bg-slate-300 text-slate-600 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 cursor-not-allowed">
+                        Siguiente (Completa el reto)
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- MICRO 2: EL CONTENIDO (Duración: 10 Min) -->
+            <!-- ========================================== -->
+            <section id="sec-micro2" class="hidden fade-in space-y-6">
+                <!-- Encabezado de la Sección -->
+                <div class="flex items-center space-x-2 mb-2">
+                    <span class="bg-sena-100 text-sena-700 text-xs font-extrabold px-3 py-1 rounded-md">MICRO 2</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-800">Bases Científicas de la Creatividad</h2>
+                </div>
+
+                <!-- Marco Pedagógico / Objetivos -->
+                <div class="bg-sena-50 border-l-4 border-sena-500 rounded-r-xl p-4 text-xs text-sena-900">
+                    <p class="font-bold">Objetivo de Aprendizaje:</p>
+                    <p>Comprender las diferencias entre pensamiento vertical (convergente) y lateral (divergente), reconociendo las etapas del proceso creativo de Edward de Bono y Mauro Rodríguez Estrada para estructurar de manera robusta el concepto gráfico.</p>
+                </div>
+
+                <!-- SECCIÓN DE VIDEO: Sesión en línea del proyecto de planeación -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sena-500 text-lg"><i class="fa-solid fa-circle-play"></i></span>
+                        <h3 class="text-sm font-bold text-navy-800 uppercase tracking-wider">Videoclase: Sesión en Línea del Proyecto</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Revisa la grabación de nuestra sesión para consolidar cómo se integra el pensamiento creativo dentro de las fases reales de planeación de tu proyecto GA1.
+                    </p>
+                    <!-- Contenedor del Reproductor de Video con Aspect Ratio de 16:9 -->
+                    <div class="aspect-video w-full rounded-xl overflow-hidden shadow-inner bg-black border border-slate-200 relative">
+                        <video class="w-full h-full object-contain" controls preload="metadata" poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100%' height='100%' fill='%230a192f'/><text x='50%' y='50%' font-size='6' font-family='sans-serif' fill='%2339a900' dominant-baseline='middle' text-anchor='middle'>GRABACION SESION EN LINEA</text></svg>">
+                            <source src="Videos/Sesión en línea-20260430_193818-Grabación de la reunión.mp4" type="video/mp4">
+                            Tu navegador no soporta la reproducción directa de este video. Por favor, asegúrate de que el archivo existe en el directorio de tu proyecto en la ruta: <code class="bg-slate-800 text-white px-1 py-0.5 rounded text-[10px]">Videos/Sesión en línea-20260430_193818-Grabación de la reunión.mp4</code>.
+                        </video>
+                    </div>
+                </div>
+
+                <!-- PESTAÑAS (TABS) INTERACTIVAS PARA ORGANIZAR LA TEORÍA -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <!-- Botones de las pestañas -->
+                    <div class="flex border-b border-slate-100 bg-slate-50" role="tablist" aria-label="Teoría Creativa">
+                        <button onclick="switchTab('tab-teoria1')" id="btn-tab-teoria1" class="flex-1 py-4 px-3 text-center border-b-2 border-sena-500 text-sm font-bold text-sena-600 focus:outline-none" role="tab" aria-selected="true" aria-controls="tab-teoria1">
+                            1. Convergente vs. Divergente
+                        </button>
+                        <button onclick="switchTab('tab-teoria2')" id="btn-tab-teoria2" class="flex-1 py-4 px-3 text-center border-b-2 border-transparent text-sm font-medium text-slate-500 hover:text-slate-700 focus:outline-none" role="tab" aria-selected="false" aria-controls="tab-teoria2">
+                            2. El Proceso Creativo (Etapas)
+                        </button>
+                        <button onclick="switchTab('tab-teoria3')" id="btn-tab-teoria3" class="flex-1 py-4 px-3 text-center border-b-2 border-transparent text-sm font-medium text-slate-500 hover:text-slate-700 focus:outline-none" role="tab" aria-selected="false" aria-controls="tab-teoria3">
+                            3. El Abanico de Conceptos
+                        </button>
+                    </div>
+
+                    <!-- Contenido de las pestañas -->
+                    <!-- Pestaña 1 -->
+                    <div id="tab-teoria1" class="p-6 space-y-4" role="tabpanel" aria-labelledby="btn-tab-teoria1">
+                        <h3 class="text-base font-bold text-navy-800">El Combate del Cerebro: Pensamiento Lógico vs. Creativo</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Según el psicólogo **J.P. Guilford**, la mente humana opera bajo dos dinámicas de pensamiento complementarias pero fundamentalmente opuestas:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 bg-red-50 rounded-xl border border-red-100 space-y-2">
+                                <span class="text-xs font-bold text-red-700 uppercase tracking-wider block">
+                                    <i class="fa-solid fa-arrow-down-long mr-1"></i> Pensamiento Convergente o Vertical
+                                </span>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Es lineal, lógico y predecible. Su objetivo es encontrar la respuesta "correcta" o estándar usando bases de datos del pasado. 
+                                </p>
+                                <p class="text-xs text-slate-500 italic">
+                                    Ejemplo en diseño: Buscar tipografías de café en Google e imitar la paleta de color marrón que usan todos los competidores.
+                                </p>
+                            </div>
+                            <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100 space-y-2">
+                                <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider block">
+                                    <i class="fa-solid fa-arrows-spin mr-1"></i> Pensamiento Divergente o Lateral
+                                </span>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Es exploratorio, no juzga las ideas locas en la fase inicial, busca relaciones remotas y abre nuevos caminos.
+                                </p>
+                                <p class="text-xs text-slate-500 italic">
+                                    Ejemplo en diseño: Generar la provocación "Le venderemos el café a la competencia" para descubrir canales inusuales.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña 2 -->
+                    <div id="tab-teoria2" class="p-6 space-y-4 hidden" role="tabpanel" aria-labelledby="btn-tab-teoria2">
+                        <h3 class="text-base font-bold text-navy-800">Las 6 Etapas del Proceso Creativo</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            El pensamiento creativo **no es un chispazo fortuito**, sino un proceso estructurado como lo planteó **Picasso**: *"La inspiración existe, pero tiene que encontrarte trabajando"*. El psicólogo Mauro Rodríguez Estrada divide este proceso en seis etapas consecutivas:
+                        </p>
+                        <div class="relative pl-6 border-l-2 border-sena-500 space-y-4 text-xs">
+                            <div class="relative">
+                                <span class="absolute -left-[31px] bg-sena-500 text-white rounded-full w-4 h-4 flex items-center justify-center font-bold text-[10px]">1</span>
+                                <strong class="text-navy-800">Cuestionamiento:</strong> Sentir curiosidad por un problema, generar perplejidad y compromiso con el reto del cliente.
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[31px] bg-sena-500 text-white rounded-full w-4 h-4 flex items-center justify-center font-bold text-[10px]">2</span>
+                                <strong class="text-navy-800">Acopio de datos:</strong> Investigar a fondo, recopilar el brief del cliente, el perfil de la audiencia y analizar referentes del mercado.
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[31px] bg-sena-500 text-white rounded-full w-4 h-4 flex items-center justify-center font-bold text-[10px]">3</span>
+                                <strong class="text-navy-800">Incubación:</strong> Dejar reposar el problema de manera subconsciente. Es un periodo de meditación, asimilación y desconexión intencionada.
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[31px] bg-sena-500 text-white rounded-full w-4 h-4 flex items-center justify-center font-bold text-[10px]">4</span>
+                                <strong class="text-navy-800">Iluminación:</strong> El momento *"Eureka"*. El cerebro reestructura bruscamente su campo perceptivo y surge el concepto o idea rectora de repente.
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[31px] bg-sena-500 text-white rounded-full w-4 h-4 flex items-center justify-center font-bold text-[10px]">5</span>
+                                <strong class="text-navy-800">Elaboración:</strong> El dominio de la lógica, el software, los bocetos, el trazo digital y la verificación del diseño ante la realidad técnica.
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[31px] bg-sena-500 text-white rounded-full w-4 h-4 flex items-center justify-center font-bold text-[10px]">6</span>
+                                <strong class="text-navy-800">Comunicación:</strong> Presentar, justificar estratégicamente y defender la propuesta final frente al cliente comercial.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña 3 -->
+                    <div id="tab-teoria3" class="p-6 space-y-4 hidden" role="tabpanel" aria-labelledby="btn-tab-teoria3">
+                        <h3 class="text-base font-bold text-navy-800">La Estructura Mental de de Bono: El Abanico de Conceptos</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Edward de Bono propuso un instrumento de pensamiento lateral excelente para evitar bloqueos: **el abanico de conceptos**. Consiste en descomponer un problema en tres niveles que van de lo más abstracto a lo más concreto:
+                        </p>
+                        <!-- Diagrama Simplificado en HTML/CSS -->
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-3 text-xs">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-24 font-bold text-navy-800">1. Dirección:</div>
+                                <div class="flex-1 bg-navy-100 text-navy-800 p-2 rounded border border-navy-200">
+                                    ¿Qué enfoque general tomaremos? (Ejemplo: Estimular digitalmente a la audiencia joven).
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-24 font-bold text-navy-800">2. Concepto:</div>
+                                <div class="flex-1 bg-sena-100 text-sena-900 p-2 rounded border border-sena-200 ml-4">
+                                    Método general para lograrlo. (Ejemplo: Crear un empaque interactivo para redes sociales).
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-24 font-bold text-navy-800">3. Ideas:</div>
+                                <div class="flex-1 bg-amber-50 text-amber-900 p-2 rounded border border-amber-200 ml-8">
+                                    Piezas gráficas específicas de diseño. (Ejemplo: Diseñar un empaque con un filtro de realidad aumentada QR que cuente la historia del café al escanearse).
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Este método garantiza que si una idea específica es rechazada, no pierdas todo tu trabajo; simplemente retrocedes al **concepto** o a la **dirección** y generas una nueva alternativa.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- TEST DE COMPRENSIÓN RÁPIDA -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
+                    <h4 class="text-sm font-bold text-navy-800 uppercase tracking-wider">Mini-Test: Domina los conceptos de la fase de planeación</h4>
+                    <p class="text-sm text-slate-600">Un cliente te dice que tu propuesta gráfica *"no tiene un concepto visual claro"*. ¿A qué se refiere exactamente el cliente basándonos en la teoría de Rodríguez Estrada?</p>
+                    
+                    <div class="space-y-3">
+                        <button onclick="checkMicro2Answer(this, false)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors duration-150 flex items-center justify-between text-sm">
+                            <span>A) Que no utilizaste suficientes colores llamativos o tipografías decorativas en el logotipo.</span>
+                            <i class="fa-solid fa-circle-notch text-slate-300"></i>
+                        </button>
+                        <button onclick="checkMicro2Answer(this, true)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors duration-150 flex items-center justify-between text-sm">
+                            <span>B) Que tus piezas visuales se diseñaron sin una idea rectora o justificación estratégica que conecte con la esencia del mensaje.</span>
+                            <i class="fa-solid fa-circle-notch text-slate-300"></i>
+                        </button>
+                        <button onclick="checkMicro2Answer(this, false)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors duration-150 flex items-center justify-between text-sm">
+                            <span>C) Que no guardaste el archivo en el formato o la resolución requerida para impresión.</span>
+                            <i class="fa-solid fa-circle-notch text-slate-300"></i>
+                        </button>
+                    </div>
+                    <div id="micro2-feedback" class="hidden p-4 rounded-xl text-sm font-semibold"></div>
+                </div>
+
+                <!-- Navegación -->
+                <div class="flex justify-between items-center pt-4">
+                    <button onclick="navigateTo('sec-micro1')" class="text-sm font-semibold text-navy-800 hover:text-navy-900 flex items-center px-4 py-2">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Anterior
+                    </button>
+                    <button id="btn-to-micro3" disabled onclick="navigateTo('sec-micro3')" class="inline-flex items-center bg-sena-500 hover:bg-sena-600 text-white font-bold text-sm px-6 py-3 rounded-xl shadow transition-all duration-200">
+                        Siguiente (Completa el mini-test)
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- MICRO 3: LA APLICACIÓN (Duración: 10 Min) -->
+            <!-- ========================================== -->
+            <section id="sec-micro3" class="hidden fade-in space-y-6">
+                <!-- Encabezado de la Sección -->
+                <div class="flex items-center space-x-2 mb-2">
+                    <span class="bg-sena-100 text-sena-700 text-xs font-extrabold px-3 py-1 rounded-md">MICRO 3</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-800">Taller Práctico: El Abanico de Conceptos de Café "Naturaleza Urbana"</h2>
+                </div>
+
+                <!-- Instrucciones -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-3">
+                    <h3 class="text-base font-bold text-navy-800">Instrucciones de la Actividad</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Es hora de actuar como un tecnólogo profesional del SENA. Aplicando la metodología de **Edward de Bono**, vas a arrastrar y organizar las piezas del abanico para solucionar el desafío planteado en el Micro 1 para la marca **Café "Naturaleza Urbana"**.
+                    </p>
+                    <p class="text-sm text-slate-500 italic">
+                        Selecciona cada caja en el orden correcto para estructurar un flujo estratégico de diseño coherente.
+                    </p>
+                </div>
+
+                <!-- COMPONENTE INTERACTIVO DE CONSTRUCCIÓN DEL ABANICO (PASO A PASO) -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-6">
+                    <!-- Paso 1: Dirección -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider">
+                            Paso 1: Selecciona la Dirección General de Diseño (Estrategia Macro)
+                        </label>
+                        <select id="select-direccion" onchange="validateStep1()" class="w-full p-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sena-500/50">
+                            <option value="">-- Selecciona una Dirección Estratégica --</option>
+                            <option value="incorrecta1">Aumentar el precio de venta en todos los supermercados para parecer exclusivos.</option>
+                            <option value="correcta">Conectar la frescura de la naturaleza con el estilo de vida digital del joven urbano.</option>
+                            <option value="incorrecta2">Hacer volantes impresos y distribuirlos aleatoriamente en el transporte público.</option>
+                        </select>
+                        <p id="feedback-step1" class="text-xs font-bold hidden"></p>
+                    </div>
+
+                    <!-- Paso 2: Concepto (Se activa solo si paso 1 está correcto) -->
+                    <div id="step2-container" class="space-y-2 opacity-40 transition-opacity duration-300">
+                        <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider">
+                            Paso 2: Selecciona el Concepto Visual Integrador (Idea de Operación)
+                        </label>
+                        <select id="select-concepto" disabled onchange="validateStep2()" class="w-full p-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sena-500/50">
+                            <option value="">-- Selecciona un Concepto Visual --</option>
+                            <option value="correcta">Café "De la Selva a la Pantalla": Empaque interactivo y gamificado.</option>
+                            <option value="incorrecto1">Usar fotos de archivo genéricas de tazas de café sin marca en Instagram.</option>
+                            <option value="incorrecto2">Imprimir folletos de 20 páginas con información científica sobre el café.</option>
+                        </select>
+                        <p id="feedback-step2" class="text-xs font-bold hidden"></p>
+                    </div>
+
+                    <!-- Paso 3: Idea Práctica (Se activa solo si paso 2 está correcto) -->
+                    <div id="step3-container" class="space-y-2 opacity-40 transition-opacity duration-300">
+                        <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider">
+                            Paso 3: Selecciona las Piezas Gráficas Específicas a Diseñar
+                        </label>
+                        <select id="select-idea" disabled onchange="validateStep3()" class="w-full p-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sena-500/50">
+                            <option value="">-- Selecciona la Pieza de Diseño Específica --</option>
+                            <option value="incorrecto1">Un logotipo clásico tradicional que no cambie el empaque genérico actual.</option>
+                            <option value="incorrecto2">Pagar una valla publicitaria costosa en la autopista principal de la ciudad.</option>
+                            <option value="correcta">Diseño de etiqueta con código QR dinámico que activa un filtro interactivo en Instagram con realidad aumentada (Sorteo de experiencias de reforestación urbana).</option>
+                        </select>
+                        <p id="feedback-step3" class="text-xs font-bold hidden"></p>
+                    </div>
+                </div>
+
+                <!-- Simulación del Resultado de Diseño (Placeholder Visual) -->
+                <div id="design-preview" class="hidden bg-gradient-to-r from-emerald-800 to-teal-900 text-white rounded-2xl p-6 shadow-md fade-in">
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="bg-white/10 p-4 rounded-xl border border-white/20 text-center">
+                            <!-- Simulación de empaque/QR -->
+                            <i class="fa-solid fa-qrcode text-5xl mb-2 text-emerald-400"></i>
+                            <span class="block text-[10px] uppercase font-bold tracking-widest text-emerald-300">Escanear QR</span>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-xs font-bold text-emerald-300 uppercase">Resultado de Planeación:</span>
+                            <h4 class="text-lg font-bold">¡Concepto "Naturaleza Urbana" Integrado!</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                El joven urbano escanea la etiqueta, interactúa en su red favorita sin costo publicitario directo, comparte su experiencia y el empaque genérico se convierte en una ventana interactiva de marca. ¡La planeación ha sido un éxito!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navegación -->
+                <div class="flex justify-between items-center pt-4">
+                    <button onclick="navigateTo('sec-micro2')" class="text-sm font-semibold text-navy-800 hover:text-navy-900 flex items-center px-4 py-2">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Anterior
+                    </button>
+                    <button id="btn-to-micro4" disabled onclick="navigateTo('sec-micro4')" class="inline-flex items-center bg-slate-300 text-slate-600 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 cursor-not-allowed">
+                        Siguiente (Completa el abanico)
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- MICRO 4: GAMIFICACIÓN Y EVALUACIÓN (5 Min) -->
+            <!-- ========================================== -->
+            <section id="sec-micro4" class="hidden fade-in space-y-6">
+                <!-- Encabezado de la Sección -->
+                <div class="flex items-center space-x-2 mb-2">
+                    <span class="bg-sena-100 text-sena-700 text-xs font-extrabold px-3 py-1 rounded-md">MICRO 4</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-800">Evaluación de Competencia Técnica</h2>
+                </div>
+
+                <!-- Tarjeta de Instrucciones del Test Final -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-2">
+                    <h3 class="text-base font-bold text-navy-800">¿Estás listo para sustentar tu propuesta creativa?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Para dominar esta competencia técnica del SENA, debes ser capaz de responder estratégicamente ante un cliente real y superar los bloqueos de comunicación. Completa la evaluación interactiva para obtener tu insignia digital.
+                    </p>
+                </div>
+
+                <!-- PREGUNTAS DEL EVALUADOR INTERACTIVO -->
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Pregunta 1 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-navy-800 uppercase tracking-widest">Pregunta 1 de 3</span>
+                            <span class="text-xs bg-sena-100 text-sena-700 px-2.5 py-1 rounded font-bold">Valor: 20 pts</span>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-900 leading-relaxed">
+                            1. Durante la reunión de diagnóstico del brief, el cliente aprueba una idea de diseño basada en impresión tipográfica tradicional pero te pide *"reducir el presupuesto a la mitad en la fase de elaboración"*. ¿Cuál es la respuesta metodológicamente correcta aplicando el Abanico de Conceptos de de Bono?
+                        </p>
+                        <div class="space-y-2.5 text-xs">
+                            <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all duration-150">
+                                <input type="radio" name="q1" value="a" class="mt-0.5 text-sena-500 focus:ring-sena-500/50">
+                                <span>A) Aceptar de inmediato y entregar un diseño digital de baja calidad para ajustar costos sin advertir al cliente de la pérdida de impacto.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all duration-150">
+                                <input type="radio" name="q1" value="b" class="mt-0.5 text-sena-500 focus:ring-sena-500/50">
+                                <span>B) Explicar que un cambio drástico en el presupuesto invalida la idea específica, retroceder al concepto visual ("empaque interactivo de bajo costo") y proponer una alternativa viable como impresión digital con tintas ecológicas.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all duration-150">
+                                <input type="radio" name="q1" value="c" class="mt-0.5 text-sena-500 focus:ring-sena-500/50">
+                                <span>C) Cancelar el contrato con el cliente porque alterar la idea original arruina la expresión artística del diseñador.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 2 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-navy-800 uppercase tracking-widest">Pregunta 2 de 3</span>
+                            <span class="text-xs bg-sena-100 text-sena-700 px-2.5 py-1 rounded font-bold">Valor: 20 pts</span>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-900 leading-relaxed">
+                            2. El equipo de trabajo decide hacer una sesión de "Lluvia de Ideas" o *Brainstorming*. Uno de los integrantes junior propone una idea que parece inviable o "demasiado loca" en la fase inicial. ¿Cuál es el comportamiento adecuado bajo la regla de oro del Brainstorming de Osborn?
+                        </p>
+                        <div class="space-y-2.5 text-xs">
+                            <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all duration-150">
+                                <input type="radio" name="q2" value="a" class="mt-0.5 text-sena-500 focus:ring-sena-500/50">
+                                <span>A) Detener el debate de inmediato para criticar la viabilidad de la idea y no perder tiempo de la sesión.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all duration-150">
+                                <input type="radio" name="q2" value="b" class="mt-0.5 text-sena-500 focus:ring-sena-500/50">
+                                <span>B) Ignorar la propuesta, no anotarla en el acta del proyecto y continuar con el debate lógico-convergente.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all duration-150">
+                                <input type="radio" name="q2" value="c" class="mt-0.5 text-sena-500 focus:ring-sena-500/50">
+                                <span>C) Prohibir absolutamente toda crítica durante la fase productiva de ideas, consignar la propuesta para que sirva de puente a nuevas conexiones mentales y evaluarla más adelante en la fase de juicio diferido.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 3 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-navy-800 uppercase tracking-widest">Pregunta 3 de 3</span>
+                            <span class="text-xs bg-sena-100 text-sena-700 px-2.5 py-1 rounded font-bold">Valor: 20 pts</span>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-900 leading-relaxed">
+                            3. Mauro Rodríguez Estrada define la "Incubación" como la tercera etapa del proceso creativo. ¿Por qué es un grave error de planeación en el cronograma eliminar este periodo y pasar directamente de la "Acopio de datos" al bocetado digital final?
+                        </p>
+                        <div class="space-y-2.5 text-xs">
+                            <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all duration-150">
+                                <input type="radio" name="q3" value="a" class="mt-0.5 text-sena-500 focus:ring-sena-500/50">
+                                <span>A) Porque se pierden días valiosos que harían que el proyecto finalizara antes del plazo estipulado.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all duration-150">
+                                <input type="radio" name="q3" value="b" class="mt-0.5 text-sena-500 focus:ring-sena-500/50">
+                                <span>B) Porque el cerebro requiere un tiempo de asimilación subconsciente del brief y de la información recopilada para reestructurar las conexiones mentales que darán paso a la iluminación (Eureka). Sin ella, los diseños suelen ser clichés o copias superficiales.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all duration-150">
+                                <input type="radio" name="q3" value="c" class="mt-0.5 text-sena-500 focus:ring-sena-500/50">
+                                <span>C) Porque el diseñador tiene la obligación legal de descansar un mínimo de dos semanas antes de abrir cualquier programa de software gráfico.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Botón Enviar Evaluación -->
+                    <div class="text-center">
+                        <button onclick="evaluateQuiz()" class="inline-flex items-center justify-center bg-sena-500 hover:bg-sena-600 text-white font-bold text-base px-6 py-3.5 rounded-xl shadow-md transition-all duration-150 focus:outline-none focus:ring-4 focus:ring-sena-500/50" aria-label="Enviar respuestas para evaluación">
+                            <i class="fa-solid fa-square-check mr-2"></i> Enviar y Calificar Respuestas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sección de Feedback de Evaluación -->
+                <div id="quiz-results" class="hidden bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center space-y-4 fade-in">
+                    <div class="max-w-md mx-auto">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-1">Calificación Final</span>
+                        <div id="quiz-score-circle" class="text-5xl font-black text-navy-800 mb-2">0 / 60</div>
+                        <p id="quiz-feedback-text" class="text-sm text-slate-600 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Navegación -->
+                <div class="flex justify-between items-center pt-4">
+                    <button onclick="navigateTo('sec-micro3')" class="text-sm font-semibold text-navy-800 hover:text-navy-900 flex items-center px-4 py-2">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Anterior
+                    </button>
+                    <button onclick="navigateTo('sec-welcome')" class="inline-flex items-center bg-navy-800 text-white font-bold text-sm px-6 py-3 rounded-xl hover:bg-navy-900 transition-all duration-200">
+                        <i class="fa-solid fa-rotate-left mr-2"></i> Reiniciar Guía
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER ACCESIBLE -->
+    <footer class="bg-slate-900 text-slate-400 py-4 px-4 text-center text-xs shrink-0 border-t border-slate-800">
+        <p>© 2026 Tecnólogo en Desarrollo de Medios Gráficos Visuales - Servicio Nacional de Aprendizaje (SENA)</p>
+        <p class="text-[10px] text-slate-500 mt-1">Diseñado bajo estándares WCAG 2.1 e interactividad DUA - Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- MODAL DE INSIGNIA DIGITAL (DOMINIO TÉCNICO AL 100%) -->
+    <div id="insignia-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl border-4 border-amber-400 relative overflow-hidden fade-in space-y-4">
+            <!-- Destello de fondo -->
+            <div class="absolute -right-20 -top-20 bg-amber-100 rounded-full w-48 h-48 opacity-50 z-0"></div>
+            
+            <div class="relative z-10 space-y-4">
+                <!-- Ícono de la Insignia -->
+                <div class="inline-flex bg-gradient-to-tr from-amber-400 to-amber-500 text-white rounded-full p-6 shadow-lg transform scale-110 animate-bounce">
+                    <i class="fa-solid fa-award text-5xl"></i>
+                </div>
+                
+                <h3 id="modal-titulo" class="text-xl font-extrabold text-navy-800 leading-tight">
+                    ¡Felicidades, Líder Creativo!
+                </h3>
+                
+                <p class="text-xs text-slate-500 uppercase tracking-widest font-extrabold text-amber-600">
+                    SENA - Medios Gráficos Visuales
+                </p>
+                
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Has completado con éxito el <strong>100% de la sesión interactiva</strong> y has demostrado un dominio absoluto de la competencia de planeación y pensamiento creativo.
+                </p>
+
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 text-[11px] text-slate-500">
+                    Código de Validación de Logro:<br>
+                    <span class="font-mono text-navy-800 font-bold uppercase">GA1-291301077-CREATIVO-2026</span>
+                </div>
+
+                <button onclick="closeInsigniaModal()" class="w-full bg-sena-500 hover:bg-sena-600 text-white font-bold text-sm py-3 rounded-xl shadow-md transition-all duration-150">
+                    ¡Excelente, continuar!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LÓGICA DE PROGRAMACIÓN (JAVASCRIPT) -->
+    <!-- ========================================== -->
+    <script>
+        // --- VARIABLES DE ESTADO GLOBAL DE LA SESIÓN ---
+        let currentScore = 0;
+        let micro1Completed = false;
+        let micro2Completed = false;
+        let micro3Completed = false;
+        let micro4Completed = false;
+
+        // Registro de los puntos máximos posibles por bloque
+        let scoreTracker = {
+            m1: false, // 20 Puntos
+            m2: false, // 20 Puntos
+            m3: false, // 20 Puntos
+            m4: false  // 40 Puntos (Evaluación final)
+        };
+
+        // --- SISTEMA DE NAVEGACIÓN SINGLE PAGE APP (SPA) ---
+        function navigateTo(sectionId) {
+            // Ocultar todas las secciones
+            const sections = ['sec-welcome', 'sec-micro1', 'sec-micro2', 'sec-micro3', 'sec-micro4'];
+            sections.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            // Mostrar la sección destino
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            // Scroll suave hacia arriba para mejorar la experiencia de lectura
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Actualizar la barra de progreso general en función del paso actual
+            updateSessionProgress(sectionId);
+        }
+
+        // --- ACTUALIZACIÓN DE LA BARRA DE PROGRESO GLOBAL ---
+        function updateSessionProgress(sectionId) {
+            let percentage = 0;
+            let text = "0% Completado";
+
+            switch (sectionId) {
+                case 'sec-welcome':
+                    percentage = 5;
+                    text = "Inicio de la Sesión";
+                    break;
+                case 'sec-micro1':
+                    percentage = 25;
+                    text = "Micro 1: El Reto";
+                    break;
+                case 'sec-micro2':
+                    percentage = 50;
+                    text = "Micro 2: Teoría Científica";
+                    break;
+                case 'sec-micro3':
+                    percentage = 75;
+                    text = "Micro 3: Práctica del Abanico";
+                    break;
+                case 'sec-micro4':
+                    percentage = 100;
+                    text = "Micro 4: Evaluación y Gamificación";
+                    break;
+            }
+
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = text + ` (${percentage}%)`;
+        }
+
+        // --- ACTUALIZACIÓN DE PUNTAJE GLOBAL CON RETROALIMENTACIÓN ---
+        function addPoints(blockKey, value) {
+            if (!scoreTracker[blockKey]) {
+                currentScore += value;
+                scoreTracker[blockKey] = true;
+                document.getElementById('score-counter').innerText = currentScore;
+            }
+        }
+
+        // --- VALIDACIÓN DE RESPUESTA EN MICRO 1 (EL RETO) ---
+        function checkMicro1Answer(button, isCorrect) {
+            const feedbackEl = document.getElementById('micro1-feedback');
+            
+            // Restablecer estilos de los botones en este bloque
+            const buttons = button.parentNode.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors duration-150 flex items-center justify-between text-sm";
+                btn.querySelector('i').className = "fa-solid fa-circle-notch text-slate-300";
+            });
+
+            if (isCorrect) {
+                button.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold transition-all flex items-center justify-between text-sm";
+                button.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+                
+                feedbackEl.className = "p-4 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-900";
+                feedbackEl.innerHTML = "¡Excelente! Has dominado el concepto previo. Identificar la audiencia específica en la planeación evita el fracaso comercial del diseño gráfico.";
+                feedbackEl.classList.remove('hidden');
+
+                // Otorgar puntos
+                addPoints('m1', 20);
+
+                // Activar navegación al siguiente módulo
+                const nextBtn = document.getElementById('btn-to-micro2');
+                nextBtn.disabled = false;
+                nextBtn.className = "inline-flex items-center bg-sena-500 hover:bg-sena-600 text-white font-bold text-sm px-6 py-3 rounded-xl shadow transition-all duration-200";
+                nextBtn.innerText = "Siguiente (Avanzar) →";
+            } else {
+                button.className = "w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold transition-all flex items-center justify-between text-sm";
+                button.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-600";
+                
+                feedbackEl.className = "p-4 rounded-xl text-sm font-semibold bg-rose-100 text-rose-900";
+                feedbackEl.innerHTML = "Inténtalo de nuevo. Pista: Diseñar para 'todos' es diseñar para nadie. Las audiencias específicas guían de forma única tus decisiones tipográficas, cromáticas y formales.";
+                feedbackEl.classList.remove('hidden');
+            }
+        }
+
+        // --- SISTEMA DE PESTAÑAS (TABS) INTERACTIVAS EN MICRO 2 ---
+        function switchTab(tabId) {
+            const tabs = ['tab-teoria1', 'tab-teoria2', 'tab-teoria3'];
+            tabs.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+                
+                const btn = document.getElementById('btn-' + id);
+                btn.className = "flex-1 py-4 px-3 text-center border-b-2 border-transparent text-sm font-medium text-slate-500 hover:text-slate-700 focus:outline-none";
+                btn.setAttribute('aria-selected', 'false');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = "flex-1 py-4 px-3 text-center border-b-2 border-sena-500 text-sm font-bold text-sena-600 focus:outline-none";
+            activeBtn.setAttribute('aria-selected', 'true');
+        }
+
+        // --- VALIDACIÓN DE RESPUESTA EN MICRO 2 (MINI-TEST TEÓRICO) ---
+        function checkMicro2Answer(button, isCorrect) {
+            const feedbackEl = document.getElementById('micro2-feedback');
+            const buttons = button.parentNode.querySelectorAll('button');
+            
+            buttons.forEach(btn => {
+                btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors duration-150 flex items-center justify-between text-sm";
+                btn.querySelector('i').className = "fa-solid fa-circle-notch text-slate-300";
+            });
+
+            if (isCorrect) {
+                button.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold transition-all flex items-center justify-between text-sm";
+                button.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+                
+                feedbackEl.className = "p-4 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-900";
+                feedbackEl.innerHTML = "¡Excelente! Has dominado el concepto. Un diseño sin un concepto claro es mera decoración. La teoría de Rodríguez Estrada establece que el concepto es la idea de valor unificadora.";
+                feedbackEl.classList.remove('hidden');
+
+                // Otorgar puntos
+                addPoints('m2', 20);
+
+                // Activar navegación al siguiente módulo
+                const nextBtn = document.getElementById('btn-to-micro3');
+                nextBtn.disabled = false;
+                nextBtn.className = "inline-flex items-center bg-sena-500 hover:bg-sena-600 text-white font-bold text-sm px-6 py-3 rounded-xl shadow transition-all duration-200";
+                nextBtn.innerText = "Siguiente (Avanzar) →";
+            } else {
+                button.className = "w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold transition-all flex items-center justify-between text-sm";
+                button.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-600";
+                
+                feedbackEl.className = "p-4 rounded-xl text-sm font-semibold bg-rose-100 text-rose-900";
+                feedbackEl.innerHTML = "Inténtalo de nuevo. Pista: Piensa en el fondo, no en la herramienta. Los colores, el software y la resolución son técnicos, no conceptuales.";
+                feedbackEl.classList.remove('hidden');
+            }
+        }
+
+        // --- VALIDACIONES DE CONSTRUCCIÓN EN MICRO 3 (PASO A PASO ABANICO) ---
+        function validateStep1() {
+            const select = document.getElementById('select-direccion');
+            const feedback = document.getElementById('feedback-step1');
+            const step2Container = document.getElementById('step2-container');
+            const selectConcepto = document.getElementById('select-concepto');
+
+            if (select.value === 'correcta') {
+                feedback.className = "text-xs font-bold text-emerald-600 block mt-1";
+                feedback.innerHTML = "<i class='fa-solid fa-circle-check'></i> ¡Excelente! Dirección Estratégica Macrológica Correcta.";
+                step2Container.classList.remove('opacity-40');
+                selectConcepto.disabled = false;
+            } else {
+                feedback.className = "text-xs font-bold text-rose-500 block mt-1";
+                feedback.innerHTML = "<i class='fa-solid fa-circle-xmark'></i> Incorrecto. Esta dirección no soluciona el problema de presupuesto ni el perfil del joven urbano de la forma adecuada.";
+                step2Container.classList.add('opacity-40');
+                selectConcepto.disabled = true;
+                selectConcepto.value = "";
+                resetStep3();
+            }
+        }
+
+        function validateStep2() {
+            const select = document.getElementById('select-concepto');
+            const feedback = document.getElementById('feedback-step2');
+            const step3Container = document.getElementById('step3-container');
+            const selectIdea = document.getElementById('select-idea');
+
+            if (select.value === 'correcta') {
+                feedback.className = "text-xs font-bold text-emerald-600 block mt-1";
+                feedback.innerHTML = "<i class='fa-solid fa-circle-check'></i> ¡Excelente! Concepto alineado con el estilo de vida de la audiencia.";
+                step3Container.classList.remove('opacity-40');
+                selectIdea.disabled = false;
+            } else {
+                feedback.className = "text-xs font-bold text-rose-500 block mt-1";
+                feedback.innerHTML = "<i class='fa-solid fa-circle-xmark'></i> Incorrecto. El concepto debe concretar la dirección elegida de forma creativa y no ser un cliché.";
+                step3Container.classList.add('opacity-40');
+                selectIdea.disabled = true;
+                selectIdea.value = "";
+                resetStep3();
+            }
+        }
+
+        function validateStep3() {
+            const select = document.getElementById('select-idea');
+            const feedback = document.getElementById('feedback-step3');
+            const preview = document.getElementById('design-preview');
+            const nextBtn = document.getElementById('btn-to-micro4');
+
+            if (select.value === 'correcta') {
+                feedback.className = "text-xs font-bold text-emerald-600 block mt-1";
+                feedback.innerHTML = "<i class='fa-solid fa-circle-check'></i> ¡Soberbio! El diseño responde directamente a un presupuesto bajo y un alto engagement.";
+                preview.classList.remove('hidden');
+                
+                // Otorgar puntos
+                addPoints('m3', 20);
+
+                // Activar avance final
+                nextBtn.disabled = false;
+                nextBtn.className = "inline-flex items-center bg-sena-500 hover:bg-sena-600 text-white font-bold text-sm px-6 py-3 rounded-xl shadow transition-all duration-200";
+                nextBtn.innerText = "Siguiente (Avanzar) →";
+            } else {
+                feedback.className = "text-xs font-bold text-rose-500 block mt-1";
+                feedback.innerHTML = "<i class='fa-solid fa-circle-xmark'></i> Incorrecto. Esta pieza no soluciona el empaque del cliente de manera unificadora.";
+                preview.classList.add('hidden');
+                nextBtn.disabled = true;
+            }
+        }
+
+        function resetStep3() {
+            document.getElementById('feedback-step3').classList.add('hidden');
+            document.getElementById('design-preview').classList.add('hidden');
+            document.getElementById('btn-to-micro4').disabled = true;
+        }
+
+        // --- SISTEMA DE EVALUACIÓN Y CALIFICACIÓN FINAL EN MICRO 4 ---
+        function evaluateQuiz() {
+            let correctCount = 0;
+            const q1Val = document.querySelector('input[name="q1"]:checked')?.value;
+            const q2Val = document.querySelector('input[name="q2"]:checked')?.value;
+            const q3Val = document.querySelector('input[name="q3"]:checked')?.value;
+
+            // Validar que se respondieron todas las preguntas
+            if (!q1Val || !q2Val || !q3Val) {
+                alert("Por favor responde todas las preguntas del test final antes de enviar.");
+                return;
+            }
+
+            // Calificación (Respuestas correctas: 1B, 2C, 3B)
+            if (q1Val === 'b') correctCount++;
+            if (q2Val === 'c') correctCount++;
+            if (q3Val === 'b') correctCount++;
+
+            const blockScore = correctCount * 13.33; // Max 40 Puntos
+            addPoints('m4', Math.round(blockScore));
+
+            // Actualizar interfaz con feedback completo
+            const resultsEl = document.getElementById('quiz-results');
+            const scoreCircle = document.getElementById('quiz-score-circle');
+            const feedbackText = document.getElementById('quiz-feedback-text');
+
+            scoreCircle.innerText = `${correctCount} / 3`;
+            resultsEl.classList.remove('hidden');
+
+            if (correctCount === 3) {
+                feedbackText.innerHTML = "<strong>¡Felicidades, Dominio Técnico Absoluto!</strong> Has respondido correctamente a todas las interrogantes. Eres competente en la sustentación de propuestas y resolución de problemas comerciales mediante diseño gráfico visual.";
+                // Lanzar modal de la insignia digital
+                setTimeout(() => {
+                    document.getElementById('insignia-modal').classList.remove('hidden');
+                }, 800);
+            } else {
+                feedbackText.innerHTML = `<strong>Calificación Parcial:</strong> Obtuviste ${correctCount} correctas. Te recomendamos revisar el material técnico teórico interactivo en las pestañas del Micro 2 y volver a enviar el cuestionario para perfeccionar tu dominio.`;
+            }
+        }
+
+        // --- FUNCIONALIDAD DE MODAL DE INSIGNIA DIGITAL ---
+        function closeInsigniaModal() {
+            document.getElementById('insignia-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
